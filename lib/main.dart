@@ -22,13 +22,11 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        home: SplashScreen(
-  onFinished: () async {
-    // Check saved JWT token here.
-    // Navigate to Home if authenticated.
-    // Otherwise navigate to Login.
-  },
-),
+        title: 'Taxi App',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
+        home: const SplashScreen(),
       ),
     );
   }
