@@ -227,7 +227,7 @@ http://192.168.1.10:8080/api
 
 ## Author
 
-Akshay Kumar
+Akshay Kumar Prajapati
 
 Taxi Ads Driver Application
 Flutter + Spring Boot + JWT Authentication
