@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/screens/splash/splash_screen.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/auth_provider.dart';
@@ -21,7 +22,13 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        home: const LoginScreen(),
+        home: SplashScreen(
+  onFinished: () async {
+    // Check saved JWT token here.
+    // Navigate to Home if authenticated.
+    // Otherwise navigate to Login.
+  },
+),
       ),
     );
   }
