@@ -64,7 +64,7 @@ class _SplashScreenState extends State<SplashScreen>
               ),
               SizedBox(height: 20),
               Text(
-                'CabAds',
+                'TaxiAds',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 32,
