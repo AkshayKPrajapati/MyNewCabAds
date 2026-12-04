@@ -1,13 +1,10 @@
+import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../login/login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
-  final VoidCallback onFinished;
-
-  const SplashScreen({
-    super.key,
-    required this.onFinished,
-  });
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -16,8 +13,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  late Animation<double> _fadeAnimation;
-  late Animation<double> _scaleAnimation;
+  late Animation<double> _animation;
 
   @override
   void initState() {
@@ -25,30 +21,23 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(seconds: 2),
     );
 
-    _fadeAnimation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeIn,
-    );
-
-    _scaleAnimation = Tween<double>(
-      begin: 0.85,
+    _animation = Tween<double>(
+      begin: 0.0,
       end: 1.0,
-    ).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: Curves.easeOutBack,
-      ),
-    );
+    ).animate(_controller);
 
     _controller.forward();
 
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
-        widget.onFinished();
-      }
+    Timer(const Duration(seconds: 3), () {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const LoginScreen(),
+        ),
+      );
     });
   }
 
@@ -61,46 +50,33 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF8F0),
-      body: SafeArea(
-        child: Center(
+      backgroundColor: const Color(0xFF0D47A1),
+      body: Center(
+        child: FadeTransition(
+          opacity: _animation,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              FadeTransition(
-                opacity: _fadeAnimation,
-                child: ScaleTransition(
-                  scale: _scaleAnimation,
-                  child: Image.asset(
-                    'assets/images/taxi_ads_logo.jpg',
-                    width: MediaQuery.of(context).size.width * 0.85,
-                    fit: BoxFit.contain,
-                  ),
-                ),
+              Icon(
+                Icons.local_taxi,
+                size: 100,
+                color: Colors.white,
               ),
-
-              const SizedBox(height: 45),
-
-              const SizedBox(
-                width: 32,
-                height: 32,
-                child: CircularProgressIndicator(
-                  strokeWidth: 3,
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    Color(0xFFFFB800),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 18),
-
-              const Text(
-                'GETTING YOU READY...',
+              SizedBox(height: 20),
+              Text(
+                'CabAds',
                 style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 2,
-                  color: Color(0xFF333333),
+                  color: Colors.white,
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              SizedBox(height: 12),
+              Text(
+                'Advertise • Travel • Grow',
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 16,
                 ),
               ),
             ],
